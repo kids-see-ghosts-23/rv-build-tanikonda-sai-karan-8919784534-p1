@@ -63,6 +63,8 @@ class TriageTest(unittest.TestCase):
         d = self.by_id["SF2001"]
         self.assertEqual(d["attempts"], 4)
         self.assertTrue(any("exceeds" in f for f in d["flags"]))
+        # Regression: reason must not claim "all 3 attempts" for a 4-attempt shipment.
+        self.assertIn("4 attempt(s)", d["reason"])
 
     def test_delivered_then_later_attempt_sf2002_flagged(self):
         d = self.by_id["SF2002"]

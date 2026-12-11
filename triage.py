@@ -137,7 +137,7 @@ def decide(shipment_id, attempts):
         if count < MAX_ATTEMPTS:
             decision, reason = RETRY, f"Latest attempt ({when}) was CUSTOMER_UNREACHABLE ({count} of {MAX_ATTEMPTS} attempts used) — customer may be reachable tomorrow."
         else:
-            decision, reason = RETURN, f"Latest attempt ({when}) was CUSTOMER_UNREACHABLE and all {MAX_ATTEMPTS} attempts are used — retries exhausted, return to seller."
+            decision, reason = RETURN, f"Latest attempt ({when}) was CUSTOMER_UNREACHABLE after {count} attempt(s) (limit {MAX_ATTEMPTS}) — retries exhausted, return to seller."
     else:
         decision, reason = ESCALATE, f"Latest attempt ({when}) outcome '{outcome}' is not retryable/returnable (e.g. lost) — support must trace it."
 
